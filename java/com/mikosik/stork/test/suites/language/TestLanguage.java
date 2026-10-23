@@ -1,5 +1,6 @@
 package com.mikosik.stork.test.suites.language;
 
+import static com.mikosik.stork.test.suites.language.TestCharacterLiteral.testCharacterLiteral;
 import static com.mikosik.stork.test.suites.language.TestImporter.testImporter;
 import static com.mikosik.stork.test.suites.language.TestImporterMiscompilations.testImporterMiscompilations;
 import static com.mikosik.stork.test.suites.language.TestLinkerMiscompilations.testLinkerMiscompilations;
@@ -17,6 +18,7 @@ public class TestLanguage {
   public static Test testLanguage() {
     return suite("language")
         .add(testStringLiteral())
+        .add(testCharacterLiteral())
         .add(testTokenizer())
         .add(testParser())
         .add(testImporter())
