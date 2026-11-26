@@ -34,8 +34,9 @@ import org.quackery.Test;
 import com.mikosik.stork.compile.err.CompilerException;
 import com.mikosik.stork.compile.err.Miscompilation;
 import com.mikosik.stork.compile.err.Miscompilation.Builder;
-import com.mikosik.stork.compute.err.CannotCompute;
 import com.mikosik.stork.compute.err.ComputerException;
+import com.mikosik.stork.compute.err.Miscomputation;
+import com.mikosik.stork.compute.err.Miscomputation.MiscomputationBuilder;
 import com.mikosik.stork.model.disk.StorkDirectory;
 import com.mikosik.stork.model.exp.Definition;
 import com.mikosik.stork.test.build.StorkDirectoryBuilder;
@@ -104,8 +105,12 @@ public class ProgramTest {
         .toList());
   }
 
-  public Test expect(CannotCompute cannotCompute) {
-    return newCaseExpecting(outcome(exception(cannotCompute)));
+  public Test expect(Miscomputation miscomputation) {
+    return newCaseExpecting(outcome(exception(miscomputation)));
+  }
+
+  public Test expect(MiscomputationBuilder miscomputation) {
+    return expect(miscomputation.build());
   }
 
   private Test newCaseExpecting(Outcome expected) {

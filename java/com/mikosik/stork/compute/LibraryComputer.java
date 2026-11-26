@@ -2,7 +2,7 @@ package com.mikosik.stork.compute;
 
 import static com.mikosik.stork.compute.Computation.computation;
 import static com.mikosik.stork.compute.err.ComputerException.exception;
-import static com.mikosik.stork.compute.err.FunctionMissing.functionMissing;
+import static com.mikosik.stork.compute.err.Miscomputation.miscomputation;
 
 import java.util.HashMap;
 import java.util.List;
@@ -34,7 +34,9 @@ public class LibraryComputer extends TypedComputer<Reference> {
           table.get(reference),
           stack);
     } else {
-      throw exception(functionMissing(reference));
+      throw exception(miscomputation("function missing")
+          .set("function", reference)
+          .build());
     }
   }
 }

@@ -1,7 +1,7 @@
 package com.mikosik.stork.test;
 
 import static com.mikosik.stork.compile.err.Miscompilation.miscompilation;
-import static com.mikosik.stork.compute.err.FunctionMissing.functionMissing;
+import static com.mikosik.stork.compute.err.Miscomputation.miscomputation;
 import static com.mikosik.stork.model.exp.Reference.reference;
 import static com.mikosik.stork.model.exp.Variable.variable;
 import static com.mikosik.stork.test.ProgramTest.minimalProgramTest;
@@ -12,7 +12,8 @@ import org.quackery.Test;
 // TODO convert those into unit tests and include in RunTests
 public class DebugProgramTest {
   public static void main(String... args) {
-    var functionMissing = functionMissing(reference(variable("x")));
+    var functionMissing = miscomputation("function missing")
+        .set("reference", reference(variable("x")));
 
     report((Case) minimalProgramTest("cannot compile / cannot compile")
         .source("main(stdin){ / }")
