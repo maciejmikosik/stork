@@ -1,10 +1,11 @@
 package com.mikosik.stork.program;
 
-import static com.mikosik.stork.common.err.Throwables.check;
+import static com.mikosik.stork.common.BigIntegers.isUnsignedByte;
 import static com.mikosik.stork.compile.Bridge.REDUCE_EAGER;
 import static com.mikosik.stork.compile.op.StackOperator.EAGER;
 import static com.mikosik.stork.compute.Computation.computation;
 import static com.mikosik.stork.compute.err.ComputerException.exception;
+import static com.mikosik.stork.compute.err.Miscomputation.miscomputation;
 import static com.mikosik.stork.compute.err.Miscomputations.cannotCompute;
 import static com.mikosik.stork.model.exp.Application.application;
 
@@ -47,10 +48,13 @@ public class Stdout {
             throw exception(cannotCompute());
           }
         }
-        var integer = ((Integer) arguments[0]);
-        int oneByte = integer.value.intValueExact();
-        check(0 <= oneByte && oneByte <= 255);
-        output.write((byte) oneByte);
+        var value = ((Integer) arguments[0]).value;
+        if (!isUnsignedByte(value)) {
+          throw exception(miscomputation("illegal value written to stdout")
+              .set("value", value)
+              .build());
+        }
+        output.write(value.byteValue());
         return computation(arguments[1], stack);
       }
 
