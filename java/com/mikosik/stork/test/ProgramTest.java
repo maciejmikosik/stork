@@ -83,13 +83,21 @@ public class ProgramTest {
     return add(rootDirectory.source(content));
   }
 
-  public ProgramTest stdin(String stdin) {
-    this.stdin = bytes(stdin);
+  public ProgramTest stdin(byte... stdin) {
+    this.stdin = stdin;
     return this;
   }
 
+  public ProgramTest stdin(String stdin) {
+    return stdin(bytes(stdin));
+  }
+
+  public Test stdout(byte... stdout) {
+    return newCaseExpecting(outcome(stdout));
+  }
+
   public Test stdout(String stdout) {
-    return newCaseExpecting(outcome(bytes(stdout)));
+    return stdout(bytes(stdout));
   }
 
   public Test expect(List<Miscompilation> miscompilations) {
