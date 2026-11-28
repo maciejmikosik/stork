@@ -7,6 +7,7 @@ import static com.mikosik.stork.common.Singleton.singleton;
 import static com.mikosik.stork.common.col.ImmutableList.listFromVarargs;
 import static com.mikosik.stork.common.io.Buffer.newBuffer;
 import static com.mikosik.stork.common.io.Input.input;
+import static com.mikosik.stork.common.text.Outline.outline;
 import static com.mikosik.stork.compile.Codebase.codebase;
 import static com.mikosik.stork.compile.Compiler.compile;
 import static com.mikosik.stork.compile.err.CompilerException.exception;
@@ -17,12 +18,13 @@ import static com.mikosik.stork.program.Program.program;
 import static com.mikosik.stork.program.Runner.runner;
 import static com.mikosik.stork.program.Task.task;
 import static com.mikosik.stork.program.Terminal.terminal;
-import static com.mikosik.stork.test.Assertions.assertMatch;
 import static com.mikosik.stork.test.Outcome.Miscompiled.outcome;
 import static com.mikosik.stork.test.Outcome.Miscomputed.outcome;
 import static com.mikosik.stork.test.Outcome.Printed.outcome;
+import static com.mikosik.stork.test.QuackeryHelper.assertException;
 import static com.mikosik.stork.test.build.StorkDirectoryBuilder.path;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.deepEquals;
 import static org.quackery.Case.newCase;
 
 import java.util.LinkedList;
@@ -137,6 +139,17 @@ public class ProgramTest {
       return outcome(compilerException);
     } catch (ComputerException computerException) {
       return outcome(computerException);
+    }
+  }
+
+  private static void assertMatch(Outcome expected, Outcome actual) {
+    if (!deepEquals(expected, actual)) {
+      throw assertException(outline("test failed because")
+          .nest(outline("expected")
+              .nest(expected.describe()))
+          .nest(outline("actual")
+              .nest(actual.describe()))
+          .toString());
     }
   }
 
