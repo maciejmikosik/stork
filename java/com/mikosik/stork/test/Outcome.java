@@ -7,57 +7,57 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.deepEquals;
 
 import java.util.Arrays;
+import java.util.List;
 
 import com.mikosik.stork.common.text.Outline;
-import com.mikosik.stork.compile.err.CompilerException;
 import com.mikosik.stork.compile.err.Describer;
 import com.mikosik.stork.compile.err.Miscompilation;
-import com.mikosik.stork.compute.err.ComputerException;
+import com.mikosik.stork.compute.err.Miscomputation;
 
 public sealed interface Outcome {
   Outline describe();
 
-  record NotCompiled(CompilerException exception) implements Outcome {
-    public static Outcome outcome(CompilerException exception) {
-      return new NotCompiled(exception);
+  record Miscompiled(List<Miscompilation> miscompilations) implements Outcome {
+    public static Outcome outcome(List<Miscompilation> miscompilations) {
+      return new Miscompiled(miscompilations);
     }
 
     public Outline describe() {
-      return Describer.describe(exception);
+      return Describer.describe(miscompilations);
     }
 
     public boolean equals(Object object) {
-      return object instanceof NotCompiled that
+      return object instanceof Miscompiled that
           && unorderedEquals(
-              this.exception.miscompilations,
-              that.exception.miscompilations);
+              this.miscompilations,
+              that.miscompilations);
     }
 
     public int hashCode() {
-      return exception.miscompilations.stream()
+      return miscompilations.stream()
           .mapToInt(Miscompilation::hashCode)
           .sum();
     }
   }
 
-  record NotComputed(ComputerException exception) implements Outcome {
-    public static Outcome outcome(ComputerException exception) {
-      return new NotComputed(exception);
+  record Miscomputed(Miscomputation miscomputation) implements Outcome {
+    public static Outcome outcome(Miscomputation miscomputation) {
+      return new Miscomputed(miscomputation);
     }
 
     public Outline describe() {
-      return Describer.describe(exception.miscomputation);
+      return Describer.describe(miscomputation);
     }
 
     public boolean equals(Object object) {
-      return object instanceof NotComputed that
+      return object instanceof Miscomputed that
           && deepEquals(
-              this.exception.miscomputation,
-              that.exception.miscomputation);
+              this.miscomputation,
+              that.miscomputation);
     }
 
     public int hashCode() {
-      return exception.miscomputation.hashCode();
+      return miscomputation.hashCode();
     }
   }
 

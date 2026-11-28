@@ -26,7 +26,7 @@ public class CompilerException extends RuntimeException {
   }
 
   public String getMessage() {
-    return describe(this).toString();
+    return describe(miscompilations).toString();
   }
 
   public static <E> Streamer<E> gatherMiscompilations(Streamer<E> streamer) {

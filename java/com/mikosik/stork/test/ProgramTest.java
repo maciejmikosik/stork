@@ -7,22 +7,22 @@ import static com.mikosik.stork.common.Singleton.singleton;
 import static com.mikosik.stork.common.col.ImmutableList.listFromVarargs;
 import static com.mikosik.stork.common.io.Buffer.newBuffer;
 import static com.mikosik.stork.common.io.Input.input;
+import static com.mikosik.stork.common.text.Outline.outline;
 import static com.mikosik.stork.compile.Codebase.codebase;
 import static com.mikosik.stork.compile.Compiler.compile;
-import static com.mikosik.stork.compile.err.CompilerException.exception;
-import static com.mikosik.stork.compute.err.ComputerException.exception;
 import static com.mikosik.stork.model.exp.Reference.reference;
 import static com.mikosik.stork.model.exp.Variable.variable;
 import static com.mikosik.stork.program.Program.program;
 import static com.mikosik.stork.program.Runner.runner;
 import static com.mikosik.stork.program.Task.task;
 import static com.mikosik.stork.program.Terminal.terminal;
-import static com.mikosik.stork.test.Assertions.assertMatch;
-import static com.mikosik.stork.test.Outcome.NotCompiled.outcome;
-import static com.mikosik.stork.test.Outcome.NotComputed.outcome;
+import static com.mikosik.stork.test.Outcome.Miscompiled.outcome;
+import static com.mikosik.stork.test.Outcome.Miscomputed.outcome;
 import static com.mikosik.stork.test.Outcome.Printed.outcome;
+import static com.mikosik.stork.test.QuackeryHelper.assertException;
 import static com.mikosik.stork.test.build.StorkDirectoryBuilder.path;
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.deepEquals;
 import static org.quackery.Case.newCase;
 
 import java.util.LinkedList;
@@ -92,7 +92,7 @@ public class ProgramTest {
   }
 
   public Test expect(List<Miscompilation> miscompilations) {
-    return newCaseExpecting(outcome(exception(miscompilations)));
+    return newCaseExpecting(outcome(miscompilations));
   }
 
   public Test expect(Miscompilation miscompilation, Miscompilation... moreMiscompilations) {
@@ -106,7 +106,7 @@ public class ProgramTest {
   }
 
   public Test expect(Miscomputation miscomputation) {
-    return newCaseExpecting(outcome(exception(miscomputation)));
+    return newCaseExpecting(outcome(miscomputation));
   }
 
   public Test expect(MiscomputationBuilder miscomputation) {
@@ -133,10 +133,21 @@ public class ProgramTest {
           program(reference(variable("main")), library),
           terminal(input(stdin), buffer.asOutput())));
       return outcome(buffer.bytes());
-    } catch (CompilerException compilerException) {
-      return outcome(compilerException);
-    } catch (ComputerException computerException) {
-      return outcome(computerException);
+    } catch (CompilerException exception) {
+      return outcome(exception.miscompilations);
+    } catch (ComputerException exception) {
+      return outcome(exception.miscomputation);
+    }
+  }
+
+  private static void assertMatch(Outcome expected, Outcome actual) {
+    if (!deepEquals(expected, actual)) {
+      throw assertException(outline("test failed because")
+          .nest(outline("expected")
+              .nest(expected.describe()))
+          .nest(outline("actual")
+              .nest(actual.describe()))
+          .toString());
     }
   }
 

@@ -18,9 +18,9 @@ import com.mikosik.stork.model.token.Punctuator;
 import com.mikosik.stork.model.token.StringLiteral;
 
 public class Describer {
-  public static Outline describe(CompilerException exception) {
+  public static Outline describe(List<Miscompilation> miscompilations) {
     return outline("cannot compile")
-        .nest(exception.miscompilations.stream()
+        .nest(miscompilations.stream()
             .map(Describer::describe)
             .toList());
   }
