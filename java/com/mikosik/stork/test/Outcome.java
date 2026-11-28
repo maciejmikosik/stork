@@ -1,7 +1,7 @@
 package com.mikosik.stork.test;
 
 import static com.mikosik.stork.common.col.Collections.unorderedEquals;
-import static com.mikosik.stork.common.text.Outline.outline;
+import static com.mikosik.stork.common.text.block.Block.block;
 import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.deepEquals;
@@ -9,20 +9,20 @@ import static java.util.Objects.deepEquals;
 import java.util.Arrays;
 import java.util.List;
 
-import com.mikosik.stork.common.text.Outline;
+import com.mikosik.stork.common.text.block.Block;
 import com.mikosik.stork.compile.err.Describer;
 import com.mikosik.stork.compile.err.Miscompilation;
 import com.mikosik.stork.compute.err.Miscomputation;
 
 public sealed interface Outcome {
-  Outline describe();
+  Block describe();
 
   record Miscompiled(List<Miscompilation> miscompilations) implements Outcome {
     public static Outcome outcome(List<Miscompilation> miscompilations) {
       return new Miscompiled(miscompilations);
     }
 
-    public Outline describe() {
+    public Block describe() {
       return Describer.describe(miscompilations);
     }
 
@@ -45,7 +45,7 @@ public sealed interface Outcome {
       return new Miscomputed(miscomputation);
     }
 
-    public Outline describe() {
+    public Block describe() {
       return Describer.describe(miscomputation);
     }
 
@@ -66,8 +66,8 @@ public sealed interface Outcome {
       return new Printed(stdout);
     }
 
-    public Outline describe() {
-      return outline(format("[%s]", new String(stdout, UTF_8)));
+    public Block describe() {
+      return block(format("[%s]", new String(stdout, UTF_8)));
     }
 
     public boolean equals(Object object) {
