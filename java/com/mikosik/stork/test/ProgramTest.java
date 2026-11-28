@@ -133,10 +133,10 @@ public class ProgramTest {
           program(reference(variable("main")), library),
           terminal(input(stdin), buffer.asOutput())));
       return outcome(buffer.bytes());
-    } catch (CompilerException compilerException) {
-      return outcome(compilerException.miscompilations);
-    } catch (ComputerException computerException) {
-      return outcome(computerException.miscomputation);
+    } catch (CompilerException exception) {
+      return outcome(exception.miscompilations);
+    } catch (ComputerException exception) {
+      return outcome(exception.miscomputation);
     }
   }
 
