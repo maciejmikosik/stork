@@ -42,7 +42,7 @@ public class Stork {
     } catch (CompilerException compilerException) {
       exit(1, describe(compilerException).toString());
     } catch (ComputerException computerException) {
-      exit(1, computerException.problem.toOutline().toString());
+      exit(1, describe(computerException.miscomputation).toString());
     } catch (UncheckedIOException e) {
       if ("Broken pipe".equals(e.getCause().getMessage())) {
         exit(128 + 13, "broken pipe");

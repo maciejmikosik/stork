@@ -46,18 +46,18 @@ public sealed interface Outcome {
     }
 
     public Outline describe() {
-      return exception.problem.toOutline();
+      return Describer.describe(exception.miscomputation);
     }
 
     public boolean equals(Object object) {
       return object instanceof NotComputed that
           && deepEquals(
-              this.exception.problem,
-              that.exception.problem);
+              this.exception.miscomputation,
+              that.exception.miscomputation);
     }
 
     public int hashCode() {
-      return exception.problem.hashCode();
+      return exception.miscomputation.hashCode();
     }
   }
 

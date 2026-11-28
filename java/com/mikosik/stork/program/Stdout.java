@@ -4,8 +4,8 @@ import static com.mikosik.stork.common.err.Throwables.check;
 import static com.mikosik.stork.compile.Bridge.REDUCE_EAGER;
 import static com.mikosik.stork.compile.op.StackOperator.EAGER;
 import static com.mikosik.stork.compute.Computation.computation;
-import static com.mikosik.stork.compute.err.CannotCompute.cannotCompute;
 import static com.mikosik.stork.compute.err.ComputerException.exception;
+import static com.mikosik.stork.compute.err.Miscomputations.cannotCompute;
 import static com.mikosik.stork.model.exp.Application.application;
 
 import com.mikosik.stork.common.io.Output;
