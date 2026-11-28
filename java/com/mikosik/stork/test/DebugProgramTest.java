@@ -12,6 +12,8 @@ import org.quackery.Test;
 // TODO convert those into unit tests and include in RunTests
 public class DebugProgramTest {
   public static void main(String... args) {
+    var functionMissing = functionMissing(reference(variable("x")));
+
     report((Case) minimalProgramTest("cannot compile / cannot compile")
         .source("main(stdin){ / }")
         .expect(miscompilation("illegal character in code")
@@ -26,13 +28,14 @@ public class DebugProgramTest {
             .set("character", (byte) '?')));
     report((Case) minimalProgramTest("cannot compute / cannot compile")
         .source("main(stdin){ ? }")
-        .expect(functionMissing(reference(variable("x")))));
+        .expect(functionMissing));
     report((Case) minimalProgramTest("cannot compute / cannot compute")
         .source("main(stdin){ 2 }")
-        .expect(functionMissing(reference(variable("x")))));
+        .expect(functionMissing));
     report((Case) minimalProgramTest("cannot compute / stdout")
         .source("main(stdin){ stdin }")
-        .expect(functionMissing(reference(variable("x")))));
+        .expect(functionMissing));
+
     report((Case) minimalProgramTest("stdout / cannot compile")
         .source("main(stdin){ ? }")
         .stdout(""));
