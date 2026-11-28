@@ -12,42 +12,45 @@ import org.quackery.Test;
 // TODO convert those into unit tests and include in RunTests
 public class DebugProgramTest {
   public static void main(String... args) {
-    var functionMissing = miscomputation("function missing")
+    var miscompilation = miscompilation("illegal character in code")
+        .set("character", '?');
+    var miscomputation = miscomputation("function missing")
         .set("reference", reference(variable("x")));
+    var stdout = "output";
 
-    report((Case) minimalProgramTest("cannot compile / cannot compile")
-        .source("main(stdin){ / }")
-        .expect(miscompilation("illegal character in code")
-            .set("character", (byte) '?')));
-    report((Case) minimalProgramTest("cannot compile / cannot compute")
-        .source("main(stdin){ 2 }")
-        .expect(miscompilation("illegal character in code")
-            .set("character", (byte) '?')));
-    report((Case) minimalProgramTest("cannot compile / stdout")
-        .source("main(stdin){ stdin }")
-        .expect(miscompilation("illegal character in code")
-            .set("character", (byte) '?')));
-    report((Case) minimalProgramTest("cannot compute / cannot compile")
-        .source("main(stdin){ ? }")
-        .expect(functionMissing));
-    report((Case) minimalProgramTest("cannot compute / cannot compute")
-        .source("main(stdin){ 2 }")
-        .expect(functionMissing));
-    report((Case) minimalProgramTest("cannot compute / stdout")
-        .source("main(stdin){ stdin }")
-        .expect(functionMissing));
+    var mainMiscompiled = "main(stdin){ / }";
+    var mainMiscomputed = "main(stdin){ 2 }";
+    var mainStdout = "main(stdin){ stdin }";
 
-    report((Case) minimalProgramTest("stdout / cannot compile")
-        .source("main(stdin){ ? }")
-        .stdout(""));
-    report((Case) minimalProgramTest("stdout / cannot compute")
-        .source("main(stdin){ 2 }")
-        .stdout(""));
+    report((Case) minimalProgramTest("miscompilation / miscompilation")
+        .source(mainMiscompiled)
+        .expect(miscompilation));
+    report((Case) minimalProgramTest("miscompilation / miscomputation")
+        .source(mainMiscomputed)
+        .expect(miscompilation));
+    report((Case) minimalProgramTest("miscompilation / stdout")
+        .source(mainStdout)
+        .expect(miscompilation));
+
+    report((Case) minimalProgramTest("miscomputation / miscompilation")
+        .source(mainMiscompiled)
+        .expect(miscomputation));
+    report((Case) minimalProgramTest("miscomputation / miscomputation")
+        .source(mainMiscomputed)
+        .expect(miscomputation));
+    report((Case) minimalProgramTest("miscomputation / stdout")
+        .source(mainStdout)
+        .expect(miscomputation));
+
+    report((Case) minimalProgramTest("stdout / miscompilation")
+        .source(mainMiscompiled)
+        .stdout(stdout));
+    report((Case) minimalProgramTest("stdout / miscomputation")
+        .source(mainMiscomputed)
+        .stdout(stdout));
     report((Case) minimalProgramTest("stdout / stdout")
-        .source("""
-            main(stdin){ "a" }
-            """)
-        .stdout("b"));
+        .source("main(stdin){ \"" + stdout + "?\" }")
+        .stdout(stdout));
   }
 
   private static void report(Case caz) {
