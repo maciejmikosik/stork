@@ -17,9 +17,9 @@ import com.mikosik.stork.compute.err.ComputerException;
 public sealed interface Outcome {
   Outline describe();
 
-  record NotCompiled(CompilerException exception) implements Outcome {
+  record Miscompiled(CompilerException exception) implements Outcome {
     public static Outcome outcome(CompilerException exception) {
-      return new NotCompiled(exception);
+      return new Miscompiled(exception);
     }
 
     public Outline describe() {
@@ -27,7 +27,7 @@ public sealed interface Outcome {
     }
 
     public boolean equals(Object object) {
-      return object instanceof NotCompiled that
+      return object instanceof Miscompiled that
           && unorderedEquals(
               this.exception.miscompilations,
               that.exception.miscompilations);
@@ -40,9 +40,9 @@ public sealed interface Outcome {
     }
   }
 
-  record NotComputed(ComputerException exception) implements Outcome {
+  record Miscomputed(ComputerException exception) implements Outcome {
     public static Outcome outcome(ComputerException exception) {
-      return new NotComputed(exception);
+      return new Miscomputed(exception);
     }
 
     public Outline describe() {
@@ -50,7 +50,7 @@ public sealed interface Outcome {
     }
 
     public boolean equals(Object object) {
-      return object instanceof NotComputed that
+      return object instanceof Miscomputed that
           && deepEquals(
               this.exception.miscomputation,
               that.exception.miscomputation);

@@ -6,7 +6,7 @@ import static com.mikosik.stork.common.text.Outline.outline;
 import static com.mikosik.stork.compile.err.CompilerException.exception;
 import static com.mikosik.stork.compile.err.Describer.describe;
 import static com.mikosik.stork.test.Assertions.assertMatch;
-import static com.mikosik.stork.test.Outcome.NotCompiled.outcome;
+import static com.mikosik.stork.test.Outcome.Miscompiled.outcome;
 import static com.mikosik.stork.test.Outcome.Printed.outcome;
 import static com.mikosik.stork.test.QuackeryHelper.assertException;
 import static java.util.Objects.deepEquals;
