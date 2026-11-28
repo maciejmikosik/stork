@@ -40,7 +40,7 @@ public class Stork {
         runMain();
       }
     } catch (CompilerException compilerException) {
-      exit(1, describe(compilerException).toString());
+      exit(1, describe(compilerException.miscompilations).toString());
     } catch (ComputerException computerException) {
       exit(1, describe(computerException.miscomputation).toString());
     } catch (UncheckedIOException e) {

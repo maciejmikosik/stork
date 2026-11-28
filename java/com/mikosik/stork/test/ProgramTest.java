@@ -10,8 +10,6 @@ import static com.mikosik.stork.common.io.Input.input;
 import static com.mikosik.stork.common.text.Outline.outline;
 import static com.mikosik.stork.compile.Codebase.codebase;
 import static com.mikosik.stork.compile.Compiler.compile;
-import static com.mikosik.stork.compile.err.CompilerException.exception;
-import static com.mikosik.stork.compute.err.ComputerException.exception;
 import static com.mikosik.stork.model.exp.Reference.reference;
 import static com.mikosik.stork.model.exp.Variable.variable;
 import static com.mikosik.stork.program.Program.program;
@@ -94,7 +92,7 @@ public class ProgramTest {
   }
 
   public Test expect(List<Miscompilation> miscompilations) {
-    return newCaseExpecting(outcome(exception(miscompilations)));
+    return newCaseExpecting(outcome(miscompilations));
   }
 
   public Test expect(Miscompilation miscompilation, Miscompilation... moreMiscompilations) {
@@ -108,7 +106,7 @@ public class ProgramTest {
   }
 
   public Test expect(Miscomputation miscomputation) {
-    return newCaseExpecting(outcome(exception(miscomputation)));
+    return newCaseExpecting(outcome(miscomputation));
   }
 
   public Test expect(MiscomputationBuilder miscomputation) {
@@ -136,9 +134,9 @@ public class ProgramTest {
           terminal(input(stdin), buffer.asOutput())));
       return outcome(buffer.bytes());
     } catch (CompilerException compilerException) {
-      return outcome(compilerException);
+      return outcome(compilerException.miscompilations);
     } catch (ComputerException computerException) {
-      return outcome(computerException);
+      return outcome(computerException.miscomputation);
     }
   }
 

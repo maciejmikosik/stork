@@ -2,7 +2,6 @@ package com.mikosik.stork.test.suites.unit;
 
 import static com.mikosik.stork.common.col.ImmutableList.list;
 import static com.mikosik.stork.common.col.ImmutableList.single;
-import static com.mikosik.stork.compile.err.CompilerException.exception;
 import static com.mikosik.stork.test.Outcome.Miscompiled.outcome;
 import static com.mikosik.stork.test.Outcome.Printed.outcome;
 import static com.mikosik.stork.test.QuackeryHelper.assertException;
@@ -39,34 +38,34 @@ public class TestOutcome {
         .add(suite("compiler miscompilations")
             .add(newCase("accepts same miscompilation", () -> {
               assertEqual(
-                  outcome(exception(miscompilation(1))),
-                  outcome(exception(miscompilation(1))));
+                  outcome(single(miscompilation(1))),
+                  outcome(single(miscompilation(1))));
             }))
             .add(newCase("rejects different miscompilation", () -> {
               assertNotEqual(
-                  outcome(exception(miscompilation(1))),
-                  outcome(exception(miscompilation(2))));
+                  outcome(single(miscompilation(1))),
+                  outcome(single(miscompilation(2))));
             })))
         .add(newCase("rejects different count", () -> {
           assertNotEqual(
-              outcome(exception(list(miscompilation(1), miscompilation(1)))),
-              outcome(exception(single(miscompilation(1)))));
+              outcome(list(miscompilation(1), miscompilation(1))),
+              outcome(single(miscompilation(1))));
           assertNotEqual(
-              outcome(exception(single(miscompilation(1)))),
-              outcome(exception(list(miscompilation(1), miscompilation(1)))));
+              outcome(single(miscompilation(1))),
+              outcome(list(miscompilation(1), miscompilation(1))));
         }))
         .add(newCase("accepts different order", () -> {
           assertEqual(
-              outcome(exception(list(miscompilation(1), miscompilation(2), miscompilation(3)))),
-              outcome(exception(list(miscompilation(3), miscompilation(2), miscompilation(1)))));
+              outcome(list(miscompilation(1), miscompilation(2), miscompilation(3))),
+              outcome(list(miscompilation(3), miscompilation(2), miscompilation(1))));
         }))
         .add(newCase("rejects different cardinality", () -> {
           assertNotEqual(
-              outcome(exception(list(miscompilation(1), miscompilation(1), miscompilation(2)))),
-              outcome(exception(list(miscompilation(1), miscompilation(2), miscompilation(2)))));
+              outcome(list(miscompilation(1), miscompilation(1), miscompilation(2))),
+              outcome(list(miscompilation(1), miscompilation(2), miscompilation(2))));
           assertNotEqual(
-              outcome(exception(list(miscompilation(1), miscompilation(2), miscompilation(2)))),
-              outcome(exception(list(miscompilation(1), miscompilation(1), miscompilation(2)))));
+              outcome(list(miscompilation(1), miscompilation(2), miscompilation(2))),
+              outcome(list(miscompilation(1), miscompilation(1), miscompilation(2))));
         }));
   }
 
