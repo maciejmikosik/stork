@@ -50,7 +50,7 @@ public class Describer {
     var key = entry.getKey();
     var value = entry.getValue();
     return switch (value) {
-      case Byte character -> property(key, formatCharacter(character));
+      case Byte character -> property(key, describe(character));
       case List<?> list -> chapter(key + ":",
           column(list.stream()
               .map(Describer::format)
@@ -84,7 +84,7 @@ public class Describer {
     };
   }
 
-  private static Block formatCharacter(byte character) {
+  private static Block describe(Byte character) {
     var lines = new ArrayList<String>();
     lines.add("type: " + type(character));
     if (isPrintable(character)) {
