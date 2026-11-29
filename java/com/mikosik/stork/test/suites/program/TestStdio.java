@@ -1,18 +1,26 @@
 package com.mikosik.stork.test.suites.program;
 
+import static com.mikosik.stork.compute.err.Miscomputation.miscomputation;
 import static com.mikosik.stork.test.ProgramTest.programTest;
+import static com.mikosik.stork.test.build.SourceBuilder.mainWithBody;
+import static java.util.stream.IntStream.range;
 import static org.quackery.Suite.suite;
+
+import java.math.BigInteger;
 
 import org.quackery.Test;
 
 public class TestStdio {
   public static Test testStdio() {
     return suite("stdin/stdout")
-        .add(stdoutCanBeEmpty())
         .add(forwardsStdinToStdout())
         .add(prependsStdin())
         .add(appendsStdin())
-        .add(processesStdinTwice());
+        .add(processesStdinTwice())
+        .add(suite("stdout")
+            .add(stdoutCanBeEmpty())
+            .add(stdoutAcceptsAllBytes())
+            .add(stdoutRejectsIllegalValues()));
   }
 
   private static Test stdoutCanBeEmpty() {
@@ -65,5 +73,33 @@ public class TestStdio {
             """)
         .stdin("ok")
         .stdout("okok");
+  }
+
+  private static Test stdoutAcceptsAllBytes() {
+    return suite("stdout accepts all bytes")
+        .addAll(range(0, 256)
+            .mapToObj(TestStdio::stdoutAccepts)
+            .toList());
+  }
+
+  private static Test stdoutAccepts(int value) {
+    return programTest(String.valueOf(value))
+        .imports("lang/list/single")
+        .source(mainWithBody("single(%d)".formatted(value)))
+        .stdout((byte) value);
+  }
+
+  private static Test stdoutRejectsIllegalValues() {
+    return suite("stdout rejects illegal value")
+        .add(stdoutRejects(-1))
+        .add(stdoutRejects(256));
+  }
+
+  private static Test stdoutRejects(int value) {
+    return programTest(String.valueOf(value))
+        .imports("lang/list/single")
+        .source(mainWithBody("single(%d)".formatted(value)))
+        .expect(miscomputation("illegal value written to stdout")
+            .set("value", BigInteger.valueOf(value)));
   }
 }

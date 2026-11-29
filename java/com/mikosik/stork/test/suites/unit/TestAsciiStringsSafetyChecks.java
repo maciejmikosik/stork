@@ -1,6 +1,7 @@
 package com.mikosik.stork.test.suites.unit;
 
 import static com.mikosik.stork.common.io.BytesBuilder.bytesBuilder;
+import static com.mikosik.stork.test.ProgramTest.programTest;
 import static com.mikosik.stork.test.build.SourceBuilder.mainWithBody;
 import static com.mikosik.stork.test.build.StorkDirectoryBuilder.path;
 import static org.quackery.Case.newCase;
@@ -24,6 +25,12 @@ public class TestAsciiStringsSafetyChecks {
                 () -> mainWithBody("München")))
             .add(newCase(
                 "SourceBuilder.stringLiteral",
-                () -> mainWithBody("München"))));
+                () -> mainWithBody("München")))
+            .add(newCase(
+                "ProgramTest.stdin",
+                () -> programTest("test").stdin("München")))
+            .add(newCase(
+                "ProgramTest.stdin",
+                () -> programTest("test").stdout("München"))));
   }
 }

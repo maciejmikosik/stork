@@ -5,6 +5,7 @@ import static com.mikosik.stork.Core.Mode.DEVELOPMENT;
 import static com.mikosik.stork.Core.Mode.TESTING;
 import static com.mikosik.stork.common.Singleton.singleton;
 import static com.mikosik.stork.common.col.ImmutableList.listFromVarargs;
+import static com.mikosik.stork.common.io.AsciiStrings.tryToAsciiBytesOrFail;
 import static com.mikosik.stork.common.io.Buffer.newBuffer;
 import static com.mikosik.stork.common.io.Input.input;
 import static com.mikosik.stork.common.text.block.Blocks.chapter;
@@ -22,7 +23,6 @@ import static com.mikosik.stork.test.Outcome.Miscomputed.outcome;
 import static com.mikosik.stork.test.Outcome.Printed.outcome;
 import static com.mikosik.stork.test.QuackeryHelper.assertException;
 import static com.mikosik.stork.test.build.StorkDirectoryBuilder.path;
-import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Objects.deepEquals;
 import static org.quackery.Case.newCase;
 
@@ -83,13 +83,21 @@ public class ProgramTest {
     return add(rootDirectory.source(content));
   }
 
-  public ProgramTest stdin(String stdin) {
-    this.stdin = bytes(stdin);
+  public ProgramTest stdin(byte... stdin) {
+    this.stdin = stdin;
     return this;
   }
 
+  public ProgramTest stdin(String stdin) {
+    return stdin(tryToAsciiBytesOrFail(stdin));
+  }
+
+  public Test stdout(byte... stdout) {
+    return newCaseExpecting(outcome(stdout));
+  }
+
   public Test stdout(String stdout) {
-    return newCaseExpecting(outcome(bytes(stdout)));
+    return stdout(tryToAsciiBytesOrFail(stdout));
   }
 
   public Test expect(List<Miscompilation> miscompilations) {
@@ -149,9 +157,5 @@ public class ProgramTest {
               chapter("actual", actual.describe())));
       throw assertException(description.toString());
     }
-  }
-
-  private byte[] bytes(String string) {
-    return string.getBytes(UTF_8);
   }
 }
