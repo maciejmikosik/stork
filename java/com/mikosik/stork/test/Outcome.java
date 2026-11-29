@@ -10,8 +10,9 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.mikosik.stork.common.text.block.Block;
-import com.mikosik.stork.compile.err.Describer;
+import com.mikosik.stork.compile.err.DescribeMiscompilation;
 import com.mikosik.stork.compile.err.Miscompilation;
+import com.mikosik.stork.compute.err.DescribeMiscomputation;
 import com.mikosik.stork.compute.err.Miscomputation;
 
 public sealed interface Outcome {
@@ -23,7 +24,7 @@ public sealed interface Outcome {
     }
 
     public Block describe() {
-      return Describer.describe(miscompilations);
+      return DescribeMiscompilation.describe(miscompilations);
     }
 
     public boolean equals(Object object) {
@@ -46,7 +47,7 @@ public sealed interface Outcome {
     }
 
     public Block describe() {
-      return Describer.describe(miscomputation);
+      return DescribeMiscomputation.describe(miscomputation);
     }
 
     public boolean equals(Object object) {

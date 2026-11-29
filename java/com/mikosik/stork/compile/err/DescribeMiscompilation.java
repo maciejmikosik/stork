@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map.Entry;
 
 import com.mikosik.stork.common.text.block.Block;
-import com.mikosik.stork.compute.err.Miscomputation;
 import com.mikosik.stork.model.exp.Phrase;
 import com.mikosik.stork.model.token.Identifier;
 import com.mikosik.stork.model.token.IntegerLiteral;
@@ -22,28 +21,19 @@ import com.mikosik.stork.model.token.Punctuator;
 import com.mikosik.stork.model.token.StringLiteral;
 import com.mikosik.stork.model.token.Token;
 
-public class Describer {
+public class DescribeMiscompilation {
   public static Block describe(List<Miscompilation> miscompilations) {
     return chapter("cannot compile",
         column(miscompilations.stream()
-            .map(Describer::describe)
+            .map(DescribeMiscompilation::describe)
             .toList()));
   }
 
   private static Block describe(Miscompilation miscompilation) {
     return chapter(miscompilation.name,
         column(miscompilation.attributes.entrySet().stream()
-            .map(Describer::describe)
+            .map(DescribeMiscompilation::describe)
             .toList()));
-  }
-
-  // TODO split describer for compiler and computer problems
-  public static Block describe(Miscomputation miscomputation) {
-    return chapter("cannot compute",
-        chapter(miscomputation.message,
-            column(miscomputation.attributes.entrySet().stream()
-                .map(Describer::describe)
-                .toList())));
   }
 
   private static Block describe(Entry<String, Object> entry) {
@@ -53,7 +43,7 @@ public class Describer {
       case Byte character -> property(key, describe(character));
       case List<?> list -> chapter(key + ":",
           column(list.stream()
-              .map(Describer::format)
+              .map(DescribeMiscompilation::format)
               .map(Block::block)
               .toList()));
       default -> property(key, block(format(value)));

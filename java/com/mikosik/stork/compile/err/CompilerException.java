@@ -3,7 +3,7 @@ package com.mikosik.stork.compile.err;
 import static com.mikosik.stork.common.col.ImmutableList.cast;
 import static com.mikosik.stork.common.col.ImmutableList.single;
 import static com.mikosik.stork.common.col.Streamer.streamer;
-import static com.mikosik.stork.compile.err.Describer.describe;
+import static com.mikosik.stork.compile.err.DescribeMiscompilation.describe;
 
 import java.util.ArrayList;
 import java.util.List;
