@@ -10,6 +10,7 @@ import static com.mikosik.stork.compile.Decompiler.decompile;
 import static java.lang.Byte.toUnsignedInt;
 
 import java.util.List;
+import java.util.Map.Entry;
 
 import com.mikosik.stork.common.text.block.Block;
 import com.mikosik.stork.compute.err.Miscomputation;
@@ -30,9 +31,7 @@ public class Describer {
   private static Block describe(Miscompilation miscompilation) {
     return chapter(miscompilation.name,
         column(miscompilation.attributes.entrySet().stream()
-            .map(entry -> describeEntry(
-                entry.getKey(),
-                entry.getValue()))
+            .map(Describer::describe)
             .toList()));
   }
 
@@ -41,13 +40,13 @@ public class Describer {
     return chapter("cannot compute",
         chapter(miscomputation.message,
             column(miscomputation.attributes.entrySet().stream()
-                .map(entry -> describeEntry(
-                    entry.getKey(),
-                    entry.getValue()))
+                .map(Describer::describe)
                 .toList())));
   }
 
-  private static Block describeEntry(String key, Object value) {
+  private static Block describe(Entry<String, Object> entry) {
+    var key = entry.getKey();
+    var value = entry.getValue();
     return switch (value) {
       case Byte character -> property(key, formatCharacter(character));
       case List<?> list -> chapter(key + ":",
