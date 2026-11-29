@@ -4,9 +4,13 @@ import static com.mikosik.stork.common.col.ImmutableList.join;
 import static com.mikosik.stork.common.col.ImmutableList.list;
 import static com.mikosik.stork.common.col.ImmutableList.none;
 import static com.mikosik.stork.common.col.ImmutableList.single;
+import static com.mikosik.stork.common.text.Strings.split;
+import static com.mikosik.stork.common.text.block.Block.block;
 import static java.util.Objects.hash;
 
 import java.util.List;
+
+import com.mikosik.stork.common.text.block.Block;
 
 public class Outline {
   public final String text;
@@ -63,5 +67,9 @@ public class Outline {
     for (Outline branch : branches) {
       branch.appendTo(builder, indentation + 1);
     }
+  }
+
+  public Block toBlock() {
+    return block(split("\n", toString()));
   }
 }

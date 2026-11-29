@@ -30,4 +30,14 @@ public class Strings {
         .reverse()
         .toString();
   }
+
+  public static boolean isSingleLine(String line) {
+    return !line.contains("\n");
+  }
+
+  public static String padRight(int length, String string) {
+    return string.length() < length
+        ? string + " ".repeat(length - string.length())
+        : string;
+  }
 }

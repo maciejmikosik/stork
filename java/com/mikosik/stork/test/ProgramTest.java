@@ -7,7 +7,8 @@ import static com.mikosik.stork.common.Singleton.singleton;
 import static com.mikosik.stork.common.col.ImmutableList.listFromVarargs;
 import static com.mikosik.stork.common.io.Buffer.newBuffer;
 import static com.mikosik.stork.common.io.Input.input;
-import static com.mikosik.stork.common.text.Outline.outline;
+import static com.mikosik.stork.common.text.block.Blocks.chapter;
+import static com.mikosik.stork.common.text.block.Blocks.column;
 import static com.mikosik.stork.compile.Codebase.codebase;
 import static com.mikosik.stork.compile.Compiler.compile;
 import static com.mikosik.stork.model.exp.Reference.reference;
@@ -142,12 +143,11 @@ public class ProgramTest {
 
   private static void assertMatch(Outcome expected, Outcome actual) {
     if (!deepEquals(expected, actual)) {
-      throw assertException(outline("test failed because")
-          .nest(outline("expected")
-              .nest(expected.describe()))
-          .nest(outline("actual")
-              .nest(actual.describe()))
-          .toString());
+      var description = chapter("test failed because",
+          column(
+              chapter("expected", expected.describe()),
+              chapter("actual", actual.describe())));
+      throw assertException(description.toString());
     }
   }
 
