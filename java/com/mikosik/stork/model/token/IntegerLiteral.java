@@ -5,7 +5,7 @@ import static java.util.Objects.hash;
 
 import java.math.BigInteger;
 
-public class IntegerLiteral implements Token {
+public final class IntegerLiteral implements Token {
   public final BigInteger value;
 
   private IntegerLiteral(BigInteger value) {

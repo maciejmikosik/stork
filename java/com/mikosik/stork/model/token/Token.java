@@ -1,3 +1,7 @@
 package com.mikosik.stork.model.token;
 
-public interface Token {}
+public sealed interface Token permits
+    Identifier,
+    Punctuator,
+    StringLiteral,
+    IntegerLiteral {}
