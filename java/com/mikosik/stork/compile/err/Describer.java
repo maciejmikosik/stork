@@ -20,6 +20,7 @@ import com.mikosik.stork.model.token.Identifier;
 import com.mikosik.stork.model.token.IntegerLiteral;
 import com.mikosik.stork.model.token.Punctuator;
 import com.mikosik.stork.model.token.StringLiteral;
+import com.mikosik.stork.model.token.Token;
 
 public class Describer {
   public static Block describe(List<Miscompilation> miscompilations) {
@@ -52,16 +53,23 @@ public class Describer {
       case Byte character -> property(key, formatCharacter(character));
       case List<?> list -> chapter(key + ":",
           column(list.stream()
-              .map(Describer::formatValue)
+              .map(Describer::format)
               .map(Block::block)
               .toList()));
-      default -> property(key, block(formatValue(value)));
+      default -> property(key, block(format(value)));
     };
   }
 
-  private static String formatValue(Object arg) {
+  private static String format(Object arg) {
     return switch (arg) {
       case Phrase phrase -> decompile(phrase);
+      case Token token -> format(token);
+      default -> arg.toString();
+    };
+  }
+
+  private static String format(Token token) {
+    return switch (token) {
       case Identifier identifier -> identifier.string;
       case Punctuator punctuator -> switch (punctuator) {
         case LEFT_ROUND_BRACKET -> "(";
@@ -72,8 +80,7 @@ public class Describer {
       };
       case IntegerLiteral literal -> "" + literal.value;
       case StringLiteral literal -> literal.string;
-      case String string -> string;
-      default -> arg.toString();
+      default -> throw new IllegalArgumentException("unknown token " + token);
     };
   }
 
