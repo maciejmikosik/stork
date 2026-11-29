@@ -9,6 +9,7 @@ import static com.mikosik.stork.common.text.block.Blocks.property;
 import static com.mikosik.stork.compile.Decompiler.decompile;
 import static java.lang.Byte.toUnsignedInt;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 
@@ -77,15 +78,20 @@ public class Describer {
   }
 
   private static Block formatCharacter(byte character) {
-    var dec = toUnsignedInt(character);
+    var lines = new ArrayList<String>();
+    lines.add("type: " + type(character));
+    if (isPrintable(character)) {
+      lines.add("printed: [%c]".formatted(character));
+    }
+    lines.add("decimal: %d".formatted(toUnsignedInt(character)));
+    return block(lines);
+  }
+
+  private static String type(byte character) {
     return isAscii(character)
         ? isPrintable(character)
-            ? chapter("ascii", block(
-                "printed: [%c]".formatted(character),
-                "decimal: %d".formatted(dec)))
-            : chapter("non-printable ascii", block(
-                "decimal: %d".formatted(dec)))
-        : chapter("non-ascii", block(
-            "decimal: %d".formatted(dec)));
+            ? "printable ascii"
+            : "non-printable ascii"
+        : "non-ascii";
   }
 }
