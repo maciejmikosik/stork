@@ -3,7 +3,7 @@ package com.mikosik.stork.model.token;
 import static java.util.Objects.deepEquals;
 import static java.util.Objects.hash;
 
-public class StringLiteral implements Token {
+public final class StringLiteral implements Token {
   public final String string;
 
   private StringLiteral(String string) {

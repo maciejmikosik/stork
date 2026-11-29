@@ -69,8 +69,7 @@ public class DescribeMiscompilation {
         case DOT -> ".";
       };
       case IntegerLiteral literal -> "" + literal.value;
-      case StringLiteral literal -> literal.string;
-      default -> throw new IllegalArgumentException("unknown token " + token);
+      case StringLiteral literal -> "\"" + literal.string + "\"";
     };
   }
 
