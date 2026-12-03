@@ -77,7 +77,7 @@ Syntax for defining a function with 2 parameters is `f(x)(y) { ... }`, where `y`
     
     yell(loudness)(message) {
       message
-        .append(cycle("!").limit(loudness))
+        .append(repeat('!').limit(loudness))
     }
 
 prints `Hello World!!!`
@@ -120,7 +120,7 @@ We can rewrite some of previous examples using η-reduction.
     }
 
     yell(loudness) {
-      append(cycle("!").limit(loudness))
+      append(repeat('!').limit(loudness))
     }
 
 
@@ -168,13 +168,10 @@ Stork supports [anonymous functions/lambdas](https://en.wikipedia.org/wiki/Lambd
       "a1b2c3d4e5"
         .filter((character) {
           and
-            (atLeast(a)(character))
-            (atMost(z)(character))
+            (atLeast('a')(character))
+            (atMost('z')(character))
       })
     }
-    
-    a { 97 }
-    z { a.add(25) }
 
 prints `abcde`.
 
@@ -189,11 +186,8 @@ Lambdas has same syntax as function definition, just without name. You can extra
     
     isLetter(character) {
       and
-        (atLeast(a)(character))
-        (atMost(z)(character))
+        (atLeast('a')(character))
+        (atMost('z')(character))
     }
-    
-    a { 97 }
-    z { a.add(25) }
 
 Lambda with multiple parameters is constructed by nesting lambdas with single parameter: `(x) { (y) { ... } }`. Nested curly brackets `{}` are redundant so you can simplify to `(x)(y) { ... }`, just like with function definitions with multiple parameters.

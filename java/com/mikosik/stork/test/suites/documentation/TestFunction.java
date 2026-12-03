@@ -74,7 +74,7 @@ public class TestFunction {
             .add(programTest("two parameters")
                 .imports("""
                     lang/list/append
-                    lang/list/cycle
+                    lang/list/repeat
                     lang/list/limit
                     """)
                 .source("""
@@ -84,7 +84,7 @@ public class TestFunction {
 
                     yell(loudness)(message) {
                       message
-                        .append(cycle("!").limit(loudness))
+                        .append(repeat('!').limit(loudness))
                     }
                     """)
                 .stdout("Hello World!!!"))
@@ -118,7 +118,7 @@ public class TestFunction {
             .add(programTest("eta reduction")
                 .imports("""
                     lang/list/append
-                    lang/list/cycle
+                    lang/list/repeat
                     lang/list/limit
                     """)
                 .source("""
@@ -129,7 +129,7 @@ public class TestFunction {
                     }
 
                     yell(loudness) {
-                      append(cycle("!").limit(loudness))
+                      append(repeat('!').limit(loudness))
                     }
                     """)
                 .stdout("ok"))
@@ -196,13 +196,10 @@ public class TestFunction {
                       "a1b2c3d4e5"
                         .filter((character) {
                           and
-                            (atLeast(a)(character))
-                            (atMost(z)(character))
+                            (atLeast('a')(character))
+                            (atMost('z')(character))
                       })
                     }
-
-                    a { 97 }
-                    z { a.add(25) }
                     """)
                 .stdout("abcde"))
             .add(programTest("extracted")
@@ -221,12 +218,9 @@ public class TestFunction {
 
                     isLetter(character) {
                       and
-                        (atLeast(a)(character))
-                        (atMost(z)(character))
+                        (atLeast('a')(character))
+                        (atMost('z')(character))
                     }
-
-                    a { 97 }
-                    z { a.add(25) }
                     """)
                 .stdout("abcde")));
   }
