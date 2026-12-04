@@ -48,6 +48,14 @@ public class TestStdio {
                   "Hello World!"
                 }
                 """)
-            .stdout("Hello World!"));
+            .stdout("Hello World!"))
+        .add(programTest("character literal")
+            .imports("lang/integer/format")
+            .source("""
+                main(stdin) {
+                  format('!')
+                }
+                """)
+            .stdout("33"));
   }
 }

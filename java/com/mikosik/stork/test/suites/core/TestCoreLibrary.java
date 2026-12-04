@@ -1,5 +1,6 @@
 package com.mikosik.stork.test.suites.core;
 
+import static com.mikosik.stork.test.suites.core.TestAscii.testAscii;
 import static com.mikosik.stork.test.suites.core.TestBoolean.testBoolean;
 import static com.mikosik.stork.test.suites.core.TestFunction.testFunction;
 import static com.mikosik.stork.test.suites.core.TestInteger.testInteger;
@@ -16,6 +17,7 @@ public class TestCoreLibrary {
         .add(testBoolean())
         .add(testFunction())
         .add(testInteger())
+        .add(testAscii())
         .add(testList())
         .add(testListCount())
         .add(testMaybe());

@@ -3,6 +3,7 @@ package com.mikosik.stork.compile;
 import static com.mikosik.stork.common.col.Peekerator.peekerator;
 import static com.mikosik.stork.common.err.Throwables.check;
 import static com.mikosik.stork.common.io.Ascii.isAlphanumeric;
+import static com.mikosik.stork.common.io.Ascii.isApostrophe;
 import static com.mikosik.stork.common.io.Ascii.isDoubleQuote;
 import static com.mikosik.stork.common.io.Ascii.isPrintable;
 import static com.mikosik.stork.common.io.Ascii.isWhitespace;
@@ -10,6 +11,7 @@ import static com.mikosik.stork.compile.Patterns.IDENTIFIER;
 import static com.mikosik.stork.compile.Patterns.INTEGER_LITERAL;
 import static com.mikosik.stork.compile.err.CompilerException.exception;
 import static com.mikosik.stork.compile.err.Miscompilation.miscompilation;
+import static com.mikosik.stork.model.token.CharacterLiteral.literal;
 import static com.mikosik.stork.model.token.Identifier.identifier;
 import static com.mikosik.stork.model.token.IntegerLiteral.literal;
 import static com.mikosik.stork.model.token.Punctuator.DOT;
@@ -23,6 +25,7 @@ import java.math.BigInteger;
 import java.util.Iterator;
 
 import com.mikosik.stork.common.col.Peekerator;
+import com.mikosik.stork.model.token.CharacterLiteral;
 import com.mikosik.stork.model.token.StringLiteral;
 import com.mikosik.stork.model.token.Token;
 
@@ -47,6 +50,8 @@ public class Tokenizer implements Iterator<Token> {
     var firstByte = iterator.peek();
     if (isDoubleQuote(firstByte)) {
       return nextStringLiteral();
+    } else if (isApostrophe(firstByte)) {
+      return nextCharacterLiteral();
     } else if (isAlphanumeric(firstByte)) {
       return nextWord();
     } else {
@@ -83,6 +88,21 @@ public class Tokenizer implements Iterator<Token> {
     }
     check(isDoubleQuote(iterator.next()));
     return literal(builder.toString());
+  }
+
+  private CharacterLiteral nextCharacterLiteral() {
+    check(isApostrophe(iterator.next()));
+    byte character = iterator.next();
+    if (!isPrintable(character)) {
+      throw exception(miscompilation("illegal character in character literal")
+          .set("character", character)
+          .build());
+    }
+    if (!isApostrophe(iterator.next())) {
+      throw exception(miscompilation("malformed character literal")
+          .build());
+    }
+    return literal(character);
   }
 
   private Token nextWord() {

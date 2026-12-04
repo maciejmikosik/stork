@@ -35,7 +35,7 @@ public class TestTokenizerMiscompilations {
       .addLetters()
       .addNumerics()
       .addWhitespaces()
-      .add("(){}.\"")
+      .add("(){}.\"\'")
       .build();
 
   private static Test reportsIllegal(byte character) {

@@ -40,6 +40,10 @@ public class Ascii {
     return character == '\"';
   }
 
+  public static boolean isApostrophe(byte character) {
+    return character == '\'';
+  }
+
   public static boolean isNewline(byte character) {
     return character == '\n'
         || character == '\r';

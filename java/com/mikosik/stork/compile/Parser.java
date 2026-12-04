@@ -9,6 +9,7 @@ import static com.mikosik.stork.compile.err.Context.in;
 import static com.mikosik.stork.compile.err.Miscompilation.miscompilation;
 import static com.mikosik.stork.model.exp.Application.application;
 import static com.mikosik.stork.model.exp.Definition.definition;
+import static com.mikosik.stork.model.exp.Integer.integer;
 import static com.mikosik.stork.model.exp.Lambda.lambda;
 import static com.mikosik.stork.model.exp.Parameter.parameter;
 import static com.mikosik.stork.model.exp.Quote.quote;
@@ -28,6 +29,7 @@ import com.mikosik.stork.common.col.Peekerator;
 import com.mikosik.stork.model.exp.Definition;
 import com.mikosik.stork.model.exp.Expression;
 import com.mikosik.stork.model.exp.Lambda;
+import com.mikosik.stork.model.token.CharacterLiteral;
 import com.mikosik.stork.model.token.Identifier;
 import com.mikosik.stork.model.token.IntegerLiteral;
 import com.mikosik.stork.model.token.StringLiteral;
@@ -92,6 +94,7 @@ public class Parser implements Iterator<Definition> {
       case LEFT_ROUND_BRACKET -> parseLambda();
       default -> switch (input.next()) {
         case StringLiteral literal -> quote(literal.string);
+        case CharacterLiteral literal -> integer(literal.character);
         case IntegerLiteral literal -> stork(literal.value);
         case Token token -> failUnexpected(token);
       };

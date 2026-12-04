@@ -66,3 +66,19 @@ console
     $ stork
     Hello World!
 
+Character literal is an integer representing a signle printable (range 32-126) ASCII character.
+
+import
+
+    lang/integer/format
+
+'source.stork'
+
+    main(stdin) {
+      format('!')
+    }
+
+console
+
+    $ stork
+    33

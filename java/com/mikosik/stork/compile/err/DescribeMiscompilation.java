@@ -15,6 +15,7 @@ import java.util.Map.Entry;
 
 import com.mikosik.stork.common.text.block.Block;
 import com.mikosik.stork.model.exp.Phrase;
+import com.mikosik.stork.model.token.CharacterLiteral;
 import com.mikosik.stork.model.token.Identifier;
 import com.mikosik.stork.model.token.IntegerLiteral;
 import com.mikosik.stork.model.token.Punctuator;
@@ -70,6 +71,7 @@ public class DescribeMiscompilation {
       };
       case IntegerLiteral literal -> "" + literal.value;
       case StringLiteral literal -> "\"" + literal.string + "\"";
+      case CharacterLiteral literal -> Character.toString(literal.character);
     };
   }
 

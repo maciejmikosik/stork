@@ -4,4 +4,5 @@ public sealed interface Token permits
     Identifier,
     Punctuator,
     StringLiteral,
+    CharacterLiteral,
     IntegerLiteral {}
